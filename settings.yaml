@@ -1,0 +1,28 @@
+# DeepSeek Harness 配置：接入 OpenRouter 上的 Ox Alpha（stealth/ox-alpha）
+#
+# 用法：把下面的内容合并进 $DSH_HOME/settings.yaml（默认 $DSH_HOME = ~/.dsh）。
+# 本文件只包含密钥的"引用名"（OPENROUTER_API_KEY），不含真实密钥，可安全提交到 GitHub。
+# 真实密钥请通过环境变量或 ~/.dsh/.credentials.yaml 提供（后者已在 .gitignore 中排除）。
+
+llm-pi-ai:
+  providers:
+    openrouter-ox:
+      displayName: OpenRouter Ox Alpha
+      apiKeyEnv: OPENROUTER_API_KEY
+      api: openai-completions
+      baseURL: https://openrouter.ai/api/v1
+      models:
+        - id: stealth/ox-alpha
+          name: Ox Alpha
+          contextWindow: 1048576
+          maxTokens: 131072
+          input: [text, image]
+          reasoningEfforts:
+            low: low
+            high: high
+            max: max
+
+# 可选：把 Ox Alpha 设为默认模型（不需要可删除本段）
+agent-default-model:
+  provider: openrouter-ox
+  model: stealth/ox-alpha

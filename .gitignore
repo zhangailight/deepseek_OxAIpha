@@ -1,0 +1,12 @@
+# —— 密钥与本地环境（绝不提交）——
+.credentials.yaml
+.env
+.env.*
+!.env.example
+*.local
+
+# —— macOS ——
+.DS_Store
+
+# —— Node / 依赖 ——
+node_modules/
